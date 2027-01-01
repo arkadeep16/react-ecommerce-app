@@ -4,11 +4,17 @@ import Hero from "../components/Hero";
 import { useEffect, useState } from "react";
 const Home = () => {
   const [data, setData] = useState([]);
+  const [isLoading, setIsLoading] = useState(true);
+
   useEffect(() => {
     async function fetchpProducts() {
-      const res = await fetch("https://dummyjson.com/products");
-      const data = await res.json();
-      setData(data.products);
+      try {
+        const res = await fetch("https://dummyjson.com/products");
+        const data = await res.json();
+        setData(data.products);
+      } finally {
+        setIsLoading(false);
+      }
     }
 
     fetchpProducts();
@@ -24,7 +30,7 @@ const Home = () => {
           {/* HERO */}
           <Hero />
 
-          <section className="py-12 sm:py-16">
+          <section id="products" className="py-12 sm:py-16">
             <div className="mb-7 flex flex-wrap items-end justify-between gap-3">
               <div>
                 <p className="mb-1 text-sm font-semibold uppercase tracking-wider text-[#509e2f]">
@@ -35,12 +41,39 @@ const Home = () => {
                 </h2>
               </div>
               <p className="text-sm text-slate-500">
-                {data.length} products to explore
+                {isLoading ? "Loading products..." : `${data.length} products to explore`}
               </p>
             </div>
 
-            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-            {data.map((product) => {
+            <div
+              className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
+              aria-busy={isLoading}
+              aria-live="polite"
+            >
+            {isLoading ? (
+              Array.from({ length: 8 }).map((_, index) => (
+                <article
+                  key={index}
+                  className="overflow-hidden rounded-2xl border border-slate-100 bg-white"
+                  aria-hidden="true"
+                >
+                  <div className="shimmer aspect-[4/3] bg-slate-100" />
+                  <div className="p-5">
+                    <div className="mb-3 flex items-center justify-between gap-3">
+                      <div className="shimmer h-3 w-20 rounded-full bg-slate-100" />
+                      <div className="shimmer h-3 w-12 rounded-full bg-slate-100" />
+                    </div>
+                    <div className="shimmer h-5 w-full rounded-md bg-slate-100" />
+                    <div className="shimmer mt-2 h-5 w-3/4 rounded-md bg-slate-100" />
+                    <div className="shimmer mt-4 h-7 w-24 rounded-md bg-slate-100" />
+                    <div className="mt-5 grid grid-cols-2 gap-2">
+                      <div className="shimmer h-10 rounded-lg bg-slate-100" />
+                      <div className="shimmer h-10 rounded-lg bg-slate-100" />
+                    </div>
+                  </div>
+                </article>
+              ))
+            ) : data.map((product) => {
               return (
                 <article
                   key={product.id}
@@ -53,11 +86,11 @@ const Home = () => {
                       alt={product.title}
                       loading="lazy"
                     />
-                    {product.discountPercentage > 0 && (
+                    {/* {product.discountPercentage > 0 && (
                       <span className="absolute left-4 top-4 rounded-full bg-[#509e2f] px-2.5 py-1 text-xs font-semibold text-white">
                         -{Math.round(product.discountPercentage)}%
                       </span>
-                    )}
+                    )} */}
                   </div>
 
                   <div className="p-5">
@@ -77,7 +110,7 @@ const Home = () => {
                       <span className="text-xl font-bold text-[#252525]">
                         ${product.price.toFixed(2)}
                       </span>
-                      {product.discountPercentage > 0 && (
+                      {/* {product.discountPercentage > 0 && (
                         <span className="text-sm text-slate-400 line-through">
                           $
                           {(
@@ -85,7 +118,7 @@ const Home = () => {
                             (1 - product.discountPercentage / 100)
                           ).toFixed(2)}
                         </span>
-                      )}
+                      )} */}
                     </div>
 
                     <div className="mt-5 grid grid-cols-2 gap-2">

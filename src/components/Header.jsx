@@ -1,6 +1,10 @@
+import { useState } from "react";
 import { Link } from "react-router";
 
 const Header = () => {
+  const [islogin, setIslogin] = useState(true)
+
+
   return (
     <>
       <header className="border-b border-[#f3f3f3]">
@@ -31,11 +35,7 @@ const Header = () => {
               </Link>
             </nav>
             <div className="flex items-center gap-7">
-              <img
-                className="size-10 rounded-full border-2 border-[#509e2f] object-cover"
-                src="https://images.unsplash.com/photo-1633332755192-727a05c4013d?w=100&h=100&fit=crop&crop=faces"
-                alt="User avatar"
-              />
+              <button onClick={()=>{setIslogin(!islogin)}} className="bg-green-600 p-2 text-white cursor-pointer">{islogin ? "logout" : "login"}</button>
             </div>
           </div>
         </div>

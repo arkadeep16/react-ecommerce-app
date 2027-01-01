@@ -1,30 +1,33 @@
 const Hero = () => {
   return (
-    <>
-      <section
-            className="relative mt-6 h-[300px] overflow-hidden rounded-2xl bg-cover bg-center"
-            style={{
-              backgroundImage:
-                "url('https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=1400&h=600&fit=crop')",
-            }}
-          >
-            <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
-            <div className="relative z-10 flex h-full max-w-[480px] flex-col justify-center px-6 sm:px-12">
-              <div className="mb-2.5 text-[13px] font-bold uppercase tracking-[0.04em] text-[#dc582a]">
-                Trending now
-              </div>
-              <h1 className="mb-3.5 text-2xl font-extrabold leading-tight text-white sm:text-[32px]">
-                Mike&apos;s famous salad
-                <br />
-                with cheese
-              </h1>
-              <div className="text-sm font-medium text-white/85">
-                By John Mike
-              </div>
-            </div>
-          </section>
-      
-    </>
+    <section
+      className="relative mt-6 min-h-[320px] overflow-hidden rounded-2xl bg-cover bg-center sm:min-h-[380px]"
+      style={{
+        backgroundImage:
+          "url('/main-banner-2.jpg')",
+          
+      }}
+    >
+      <div className="absolute inset-0 bg-gradient-to-r from-black/60 via-black/20 to-transparent" />
+      <div className="relative z-10 flex min-h-[320px] max-w-[560px] flex-col items-start justify-center px-6 py-10 sm:min-h-[380px] sm:px-12">
+        <p className="mb-3 text-sm font-bold uppercase tracking-wider text-[#a6df83]">
+          Find your favorites
+        </p>
+        <h1 className="text-3xl font-extrabold leading-tight text-white sm:text-5xl">
+          Good Product, great finds.
+        </h1>
+        <p className="mt-4 max-w-md text-sm leading-6 text-white/85 sm:text-base">
+          Explore our collection and discover something you’ll love.
+        </p>
+        <a
+          href="#products"
+          className="mt-7 inline-flex items-center rounded-lg bg-[#509e2f] px-6 py-3 text-sm font-bold text-white transition hover:bg-[#438526] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+        >
+          Shop now
+          <span aria-hidden="true" className="ml-2">→</span>
+        </a>
+      </div>
+    </section>
   );
 };
 
